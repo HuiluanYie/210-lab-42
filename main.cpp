@@ -19,7 +19,7 @@ struct Task {
 
 // Function prototypes
 void display(const vector<Task> &);
-void add_task(vector<Task> &, queue<Task> &);
+void add_task(vector<Task> &, queue<Task> &, unordered_map<int, Task> &);
 void complete_task(queue<Task> &, stack<Task> &);
 void reopen_task(queue<Task> &, stack<Task> &);
 int remaining_time(queue<Task>);
@@ -32,7 +32,6 @@ int main() {
     Task t;
     queue<Task> waiting;
     stack<Task> completed;
-    
     unordered_map<int, Task> table;
     
     // File input
@@ -78,7 +77,7 @@ int main() {
             break;
 
         case 2:
-            add_task(tasks, waiting);
+            add_task(tasks, waiting, table);
             break;
         
         case 3:
