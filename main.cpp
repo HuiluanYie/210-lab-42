@@ -23,7 +23,7 @@ void add_task(vector<Task> &, queue<Task> &);
 void complete_task(queue<Task> &, stack<Task> &);
 void reopen_task(queue<Task> &, stack<Task> &);
 int remaining_time(queue<Task>);
-search()
+Task search(unordered_map<int, Task> &, int);
 
 int main() {
     // Variable declaration
@@ -82,7 +82,7 @@ int main() {
             break;
         
         case 3:
-            cout << "Coming soon\n";
+            
             break;
 
         case 4:
@@ -213,4 +213,8 @@ int remaining_time(queue<Task> waiting) {
         waiting.pop();
     }
     return tot;
+}
+
+Task& search(unordered_map<int, Task> & t, int id) {
+    t.find(id);
 }
