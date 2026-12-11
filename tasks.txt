@@ -1,0 +1,60 @@
+1
+Read binary trees
+45
+2
+Finish Lab 40
+90
+3
+Review BST notes
+30
+4
+Practice hash tables
+40
+5
+Complete math homework
+60
+6
+Study vocabulary
+25
+7
+Draft English essay
+75
+8
+Review graph algorithms
+35
+9
+Organize class notes
+20
+10
+Watch lecture video
+50
+11
+Prepare study guide
+80
+12
+Practice C++ pointers
+45
+13
+Read history chapter
+55
+14
+Complete science worksheet
+35
+15
+Review selection sort
+25
+16
+Practice linked lists
+40
+17
+Finish discussion post
+30
+18
+Study for quiz
+60
+19
+Check published solutions
+20
+20
+Plan next week
+15
