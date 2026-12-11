@@ -6,6 +6,7 @@
 #include <vector>
 #include <queue>
 #include <stack>
+#include <unordered_map>
 using namespace std;
 
 const int W1 = 10, W2 = 30;
@@ -22,6 +23,7 @@ void add_task(vector<Task> &, queue<Task> &);
 void complete_task(queue<Task> &, stack<Task> &);
 void reopen_task(queue<Task> &, stack<Task> &);
 int remaining_time(queue<Task>);
+search()
 
 int main() {
     // Variable declaration
@@ -30,6 +32,8 @@ int main() {
     Task t;
     queue<Task> waiting;
     stack<Task> completed;
+    
+    unordered_map<int, Task> table;
     
     // File input
     ifstream fin("tasks.txt");
@@ -48,11 +52,11 @@ int main() {
     
     fin.close();
 
-    // fill up the waiting queue
+    // fill up the waiting queue and hash table
     for (Task task : tasks) {
         waiting.push(task);
+        table.[task.id] = task;
     }
-
     do
     {
         // menu
