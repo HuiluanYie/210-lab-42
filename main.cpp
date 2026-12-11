@@ -141,7 +141,7 @@ void add_task(vector<Task> & tasks, queue<Task> & waiting, unordered_map<int, Ta
     do
     {
         cout << "Enter task ID: ";
-        cin >> t.id;
+        t.id = get_int();
         valid = true;
         for (Task task : tasks) {// input validation
             if (task.id == t.id) {
@@ -160,7 +160,7 @@ void add_task(vector<Task> & tasks, queue<Task> & waiting, unordered_map<int, Ta
     do
     {
         cout << "Enter time to finish the task(in min): ";
-        cin >> t.minutes;
+        t.minutes = get_int();
         if (t.minutes < 0) {
             cout << "Invalid time.\n";
         }
@@ -242,7 +242,9 @@ int get_int() {
     cin >> v;
 
     while (cin.fail()) {
-        cout << "Invalid input. Enter an integer: ";
+        cin.clear();
+        cin.ignore(100, '\n');
+        cout << "\nInvalid input. Enter an integer: ";
         cin >> v;
     }
 
