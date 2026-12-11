@@ -23,7 +23,7 @@ void add_task(vector<Task> &, queue<Task> &);
 void complete_task(queue<Task> &, stack<Task> &);
 void reopen_task(queue<Task> &, stack<Task> &);
 int remaining_time(queue<Task>);
-Task search(unordered_map<int, Task> &, int);
+void search(const unordered_map<int, Task> &, int);
 
 int main() {
     // Variable declaration
@@ -82,7 +82,10 @@ int main() {
             break;
         
         case 3:
-            
+            int i;
+            cout << "Enter the task ID to search for: ";
+            cin >> i;
+            search(table, i);
             break;
 
         case 4:
@@ -217,13 +220,16 @@ int remaining_time(queue<Task> waiting) {
 }
 
 void search(const unordered_map<int, Task> & table, int id) {
+    // search() uses the hash table to find a task by ID
+    // arguments: the task hash table, and the ID to find
+    // returns: none
     auto t = table.find(id);
     if (t == table.end()) {
         cout << "Task " << id << " was not found.\n";
         return;
     }
     cout << "\nTask found:\n";
-    cout << "ID: " << t.second.id << endl;
-    cout << "Name: " << t.second.name << endl;
-    cout << "Estimated time: " << t.second.minutes << " mins\n";
+    cout << "ID: " << t->second.id << endl;
+    cout << "Name: " << t->second.name << endl;
+    cout << "Estimated time: " << t->second.minutes << " mins\n";
 }
