@@ -55,7 +55,7 @@ int main() {
     // fill up the waiting queue and hash table
     for (Task task : tasks) {
         waiting.push(task);
-        table.[task.id] = task;
+        table[task.id] = task;
     }
     do
     {
@@ -127,7 +127,7 @@ void display(const vector<Task> & tasks) {
     }
 }
 
-void add_task(vector<Task> & tasks, queue<Task> & waiting) {
+void add_task(vector<Task> & tasks, queue<Task> & waiting, unordered_map<int, Task> & table) {
     // add_task() adds a task
     // arguments: the vector of tasks, and the queue of waiting tasks
     // returns: none
@@ -165,6 +165,7 @@ void add_task(vector<Task> & tasks, queue<Task> & waiting) {
     
     tasks.push_back(t);
     waiting.push(t);
+    table[t.id] = t;
 }
 
 void complete_task(queue<Task> &waiting, stack<Task> &completed) {
@@ -215,6 +216,14 @@ int remaining_time(queue<Task> waiting) {
     return tot;
 }
 
-Task& search(unordered_map<int, Task> & t, int id) {
-    t.find(id);
+void search(const unordered_map<int, Task> & table, int id) {
+    auto t = table.find(id);
+    if (t == table.end()) {
+        cout << "Task " << id << " was not found.\n";
+        return;
+    }
+    cout << "\nTask found:\n";
+    cout << "ID: " << t.second.id << endl;
+    cout << "Name: " << t.second.name << endl;
+    cout << "Estimated time: " << t.second.minutes << " mins\n";
 }
