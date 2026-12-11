@@ -24,6 +24,7 @@ void complete_task(queue<Task> &, stack<Task> &);
 void reopen_task(queue<Task> &, stack<Task> &);
 int remaining_time(queue<Task>);
 void search(const unordered_map<int, Task> &, int);
+int get_int();
 
 int main() {
     // Variable declaration
@@ -68,7 +69,7 @@ int main() {
         cout << "[6] Calculate remaining time needed\n";
         cout << "[7] Exit\n";
         cout << "Choice --> ";
-        cin >> choice;
+        choice = get_int();
 
         switch (choice)
         {
@@ -83,7 +84,7 @@ int main() {
         case 3:
             int i;
             cout << "Enter the task ID to search for: ";
-            cin >> i;
+            i = get_int();
             search(table, i);
             break;
 
@@ -231,4 +232,19 @@ void search(const unordered_map<int, Task> & table, int id) {
     cout << "ID: " << t->second.id << endl;
     cout << "Name: " << t->second.name << endl;
     cout << "Estimated time: " << t->second.minutes << " mins\n";
+}
+
+int get_int() {
+    // get_int() get input from the user and validate it's an int
+    // arguments: none
+    // returns: a valid integer
+    int v;
+    cin >> v;
+
+    while (cin.fail()) {
+        cout << "Invalid input. Enter an integer: ";
+        cin >> v;
+    }
+
+    return v;
 }
